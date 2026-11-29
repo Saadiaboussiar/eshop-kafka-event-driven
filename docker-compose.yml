@@ -105,6 +105,26 @@ services:
     networks:
       - E-Shop-network
 
+
+
+  postgres: 
+    image: postgres:17 
+    container_name: postgres-eshop 
+    hostname: postgres 
+    ports: 
+      - "5433:5432" 
+    environment: 
+      POSTGRES_USER: postgres 
+      POSTGRES_PASSWORD: postgres 
+      POSTGRES_DB: E-Shop 
+    volumes: 
+      - eshop-postgres-data:/var/lib/postgresql/data 
+    networks: 
+      - E-Shop-network 
+    restart: unless-stopped
+
+
+
 # ----------------------------------------------------------
 # Volumes persistants (un par nœud)
 # ----------------------------------------------------------
@@ -112,6 +132,7 @@ volumes:
   kafka1-data:
   kafka2-data:
   kafka3-data:
+  eshop-postgres-data:
 
 # ----------------------------------------------------------
 # Réseau

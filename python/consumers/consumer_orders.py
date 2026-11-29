@@ -7,7 +7,7 @@ from datetime import datetime, timedelta, timezone
 
 customer_config = {
     "bootstrap.servers":"localhost:9092,localhost:9093,localhost:9094",
-    "group.id":"E-Shop-python-orders-group2",
+    "group.id":"E-Shop-python-orders-group",
     "auto.offset.reset":"earliest",
     "enable.auto.commit":False
 }
@@ -26,6 +26,8 @@ retry_producer_config = {
     "acks":"all",
     "enable.idempotence":True
 }
+
+
 
 delivery_result = { 
     "delivered": False, 
